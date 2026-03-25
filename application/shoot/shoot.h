@@ -1,16 +1,20 @@
-#ifndef SHOOT_H
-#define SHOOT_H
+//
+// Created by spaaaaace on 2026/1/19.
+//
+
+#ifndef BASIC_FRAMEWORK_SHOOT_H
+#define BASIC_FRAMEWORK_SHOOT_H
 
 /**
- * @brief 发射初始化,会被RobotInit()调用
- * 
+ * @brief 初始化发射机构
  */
+
 void ShootInit();
 
 /**
  * @brief 发射任务
- * 
  */
+
 void ShootTask();
 
-#endif // SHOOT_H
+#endif //BASIC_FRAMEWORK_SHOOT_H

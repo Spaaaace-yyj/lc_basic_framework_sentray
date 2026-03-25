@@ -1,16 +1,20 @@
-#ifndef CHASSIS_H
-#define CHASSIS_H
+//
+// Created by spaaaaace on 2025/12/29.
+//
+
+#ifndef BASIC_FRAMEWORK_CHASSIS_H
+#define BASIC_FRAMEWORK_CHASSIS_H
 
 /**
- * @brief 底盘应用初始化,请在开启rtos之前调用(目前会被RobotInit()调用)
- * 
+ * @brief 初始化底盘
  */
+
 void ChassisInit();
 
 /**
- * @brief 底盘应用任务,放入实时系统以一定频率运行
- * 
+ * @brief 底盘任务
  */
+
 void ChassisTask();
 
-#endif // CHASSIS_H
+#endif //BASIC_FRAMEWORK_MOTOR_TEST_H

@@ -34,6 +34,9 @@ BuzzzerInstance *BuzzerRegister(Buzzer_config_s *config)
     buzzer_temp->loudness = config->loudness;
     buzzer_temp->octave = config->octave;
     buzzer_temp->alarm_state = ALARM_OFF;
+    buzzer_temp->buzzer_mode = config->buzzer_mode;
+    buzzer_temp->delay_time = config->delay_time;
+    memcpy(buzzer_temp->octaves, config->octaves, sizeof(config->octaves));
 
     buzzer_list[config->alarm_level] = buzzer_temp;
     return buzzer_temp;

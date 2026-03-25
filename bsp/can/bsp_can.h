@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include "can.h"
+#include <stdbool.h>
 
 // 最多能够支持的CAN设备数
 #define CAN_MX_REGISTER_CNT 16     // 这个数量取决于CAN总线的负载
@@ -10,6 +11,8 @@
 #define DEVICE_CAN_CNT 2           // 根据板子设定,F407IG有CAN1,CAN2,因此为2;F334只有一个,则设为1
 // 如果只有1个CAN,还需要把bsp_can.c中所有的hcan2变量改为hcan1(别担心,主要是总线和FIFO的负载均衡,不影响功能)
 
+//debug
+static uint32_t can_err_code_debug;
 /* can instance typedef, every module registered to CAN should have this variable */
 #pragma pack(1)
 typedef struct _

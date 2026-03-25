@@ -1,4 +1,8 @@
-# YueLu2022/2023 EC basic_framework-dev
+# HBUTLC2025 basic_framework-dev哨兵电控代码
+
+##### 基于湖南大学YueLu2022/2023 EC basic_framework-dev项目的二次开发
+
+**新增达妙电机库**
 
 湖南大学RoboMaster跃鹿战队2022-2023电控通用嵌入式框架。
 

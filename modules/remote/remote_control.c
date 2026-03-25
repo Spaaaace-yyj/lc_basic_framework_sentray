@@ -6,7 +6,8 @@
 #include "daemon.h"
 #include "bsp_log.h"
 
-#define REMOTE_CONTROL_FRAME_SIZE 18u // 遥控器接收的buffer大小
+#define REMOTE_CONTROL_FRAME_SIZE 18u   // 遥控器接收的buffer大小
+#define REMOTE_DEADBAND 6               //遥控器遥杆死区
 
 // 遥控器数据
 static RC_ctrl_t rc_ctrl[2];     //[0]:当前数据TEMP,[1]:上一次的数据LAST.用于按键持续按下和切换的判断
@@ -25,6 +26,15 @@ static void RectifyRCjoystick()
     for (uint8_t i = 0; i < 5; ++i)
         if (abs(*(&rc_ctrl[TEMP].rc.rocker_l_ + i)) > 660)
             *(&rc_ctrl[TEMP].rc.rocker_l_ + i) = 0;
+
+    if (rc_ctrl[TEMP].rc.rocker_r_ < REMOTE_DEADBAND && rc_ctrl[TEMP].rc.rocker_r_ > -REMOTE_DEADBAND)
+        rc_ctrl[TEMP].rc.rocker_r_ = 0;
+    if (rc_ctrl[TEMP].rc.rocker_r1 < REMOTE_DEADBAND && rc_ctrl[TEMP].rc.rocker_r1 > -REMOTE_DEADBAND)
+        rc_ctrl[TEMP].rc.rocker_r1 = 0;
+    if (rc_ctrl[TEMP].rc.rocker_l_ < REMOTE_DEADBAND && rc_ctrl[TEMP].rc.rocker_l_ > -REMOTE_DEADBAND)
+        rc_ctrl[TEMP].rc.rocker_l_ = 0;
+    if (rc_ctrl[TEMP].rc.rocker_l1 < REMOTE_DEADBAND && rc_ctrl[TEMP].rc.rocker_l1 > -REMOTE_DEADBAND)
+        rc_ctrl[TEMP].rc.rocker_l1 = 0;
 }
 
 /**
@@ -41,6 +51,7 @@ static void sbus_to_rc(const uint8_t *sbus_buf)
     rc_ctrl[TEMP].rc.rocker_l1 = (((sbus_buf[4] >> 1) | (sbus_buf[5] << 7)) & 0x07ff) - RC_CH_VALUE_OFFSET;                       //!< Channel 3
     rc_ctrl[TEMP].rc.dial = ((sbus_buf[16] | (sbus_buf[17] << 8)) & 0x07FF) - RC_CH_VALUE_OFFSET;                                 // 左侧拨轮
     RectifyRCjoystick();
+
     // 开关,0左1右
     rc_ctrl[TEMP].rc.switch_right = ((sbus_buf[5] >> 4) & 0x0003);     //!< Switch right
     rc_ctrl[TEMP].rc.switch_left = ((sbus_buf[5] >> 4) & 0x000C) >> 2; //!< Switch left

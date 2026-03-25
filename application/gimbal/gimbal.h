@@ -1,16 +1,13 @@
-#ifndef GIMBAL_H
-#define GIMBAL_H
+//
+// Created by spaaaaace on 2026/1/1.
+//
 
-/**
- * @brief 初始化云台,会被RobotInit()调用
- * 
- */
+#ifndef BASIC_FRAMEWORK_GIMBAL_H
+#define BASIC_FRAMEWORK_GIMBAL_H
+
 void GimbalInit();
 
-/**
- * @brief 云台任务
- * 
- */
 void GimbalTask();
 
-#endif // GIMBAL_H
+
+#endif //BASIC_FRAMEWORK_GIMBAL_H

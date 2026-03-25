@@ -17,9 +17,11 @@ static void SuperCapRxCallback(CANInstance *_instance)
     SuperCap_Msg_s *Msg;
     rxbuff = _instance->rx_buff;
     Msg = &super_cap_instance->cap_msg;
-    Msg->vol = (uint16_t)(rxbuff[0] << 8 | rxbuff[1]);
-    Msg->current = (uint16_t)(rxbuff[2] << 8 | rxbuff[3]);
-    Msg->power = (uint16_t)(rxbuff[4] << 8 | rxbuff[5]);
+    Msg->bat_vol = (float)((uint16_t)(rxbuff[0] | rxbuff[1] << 8)) / 100.0f;
+    Msg->cap_vol = (float)((uint16_t)(rxbuff[2] | rxbuff[3] << 8)) / 100.0f;
+    Msg->current = (float)((uint16_t)(rxbuff[4] | rxbuff[5] << 8)) / 100.0f;
+    Msg->power = (float)((uint16_t)(rxbuff[6] | rxbuff[7] << 8)) / 100.0f;
+
 }
 
 SuperCapInstance *SuperCapInit(SuperCap_Init_Config_s *supercap_config)

@@ -50,12 +50,37 @@ static void CANAddFilter(CANInstance *_instance)
  */
 static void CANServiceInit()
 {
+    // HAL_CAN_Start(&hcan1);
+    // HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);
+    // HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO1_MSG_PENDING);
+    // HAL_CAN_Start(&hcan2);
+    // HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO0_MSG_PENDING);
+    // HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO1_MSG_PENDING);
+    /* CAN1 */
     HAL_CAN_Start(&hcan1);
-    HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO0_MSG_PENDING);
-    HAL_CAN_ActivateNotification(&hcan1, CAN_IT_RX_FIFO1_MSG_PENDING);
+
+    HAL_CAN_ActivateNotification(&hcan1,
+        CAN_IT_RX_FIFO0_MSG_PENDING |
+        CAN_IT_RX_FIFO1_MSG_PENDING |
+        CAN_IT_ERROR_WARNING |     // 错误警告
+        CAN_IT_ERROR_PASSIVE |     // 错误被动
+        CAN_IT_BUSOFF |            // 总线关闭
+        CAN_IT_LAST_ERROR_CODE |   // LEC 更新
+        CAN_IT_ERROR               // 总错误中断
+    );
+
+    /* CAN2 */
     HAL_CAN_Start(&hcan2);
-    HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO0_MSG_PENDING);
-    HAL_CAN_ActivateNotification(&hcan2, CAN_IT_RX_FIFO1_MSG_PENDING);
+
+    HAL_CAN_ActivateNotification(&hcan2,
+        CAN_IT_RX_FIFO0_MSG_PENDING |
+        CAN_IT_RX_FIFO1_MSG_PENDING |
+        CAN_IT_ERROR_WARNING |
+        CAN_IT_ERROR_PASSIVE |
+        CAN_IT_BUSOFF |
+        CAN_IT_LAST_ERROR_CODE |
+        CAN_IT_ERROR
+    );
 }
 
 /* ----------------------- two extern callable function -----------------------*/
@@ -128,6 +153,17 @@ uint8_t CANTransmit(CANInstance *_instance, float timeout)
     return 1; // 发送成功
 }
 
+void CAN_Clear(CAN_HandleTypeDef *hcan)
+{
+    HAL_CAN_Stop(hcan);
+    HAL_CAN_DeInit(hcan);
+
+    HAL_Delay(1);  // 给硬件一个喘息时间（非常建议）
+
+    HAL_CAN_Init(hcan);
+    HAL_CAN_Start(hcan);
+}
+
 void CANSetDLC(CANInstance *_instance, uint8_t length)
 {
     // 发送长度错误!检查调用参数是否出错,或出现野指针/越界访问
@@ -194,6 +230,17 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 void HAL_CAN_RxFifo1MsgPendingCallback(CAN_HandleTypeDef *hcan)
 {
     CANFIFOxCallback(hcan, CAN_RX_FIFO1); // 调用我们自己写的函数来处理消息
+}
+
+void HAL_CAN_ErrorCallback(CAN_HandleTypeDef *hcan)
+{
+    //CAN错误处理
+    can_err_code_debug = (hcan->Instance->ESR);
+    if ((can_err_code_debug & CAN_ESR_BOFF) != 0U)
+    {
+        HAL_CAN_Stop(hcan);
+        HAL_CAN_Start(hcan);
+    }
 }
 
 // 人工智能会毁灭人类吗？请在补全回答

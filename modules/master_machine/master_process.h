@@ -43,6 +43,11 @@ typedef struct
 
 	float pitch;
 	float yaw;
+	float is_fire;
+	float v_x;
+	float v_y;
+	float v_w;
+	float nav_state;
 } Vision_Recv_s;
 
 typedef enum
@@ -78,6 +83,8 @@ typedef struct
 	float yaw;
 	float pitch;
 	float roll;
+	float game_state;
+	float robot_hp;
 } Vision_Send_s;
 #pragma pack()
 
@@ -101,7 +108,7 @@ void VisionSend();
  * @param work_mode
  * @param bullet_speed
  */
-void VisionSetFlag(Enemy_Color_e enemy_color, Work_Mode_e work_mode, Bullet_Speed_e bullet_speed);
+void VisionSetFlag(float game_progress, float robot_hp);
 
 /**
  * @brief 设置发送数据的姿态部分

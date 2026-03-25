@@ -25,6 +25,12 @@ typedef enum
 
 typedef enum
 {
+    BUZZER_ONCE,
+    BUZZER_ARR,
+}buzzer_mode_e;
+
+typedef enum
+{
     ALARM_LEVEL_HIGH = 0,
     ALARM_LEVEL_ABOVE_MEDIUM,
     ALARM_LEVEL_MEDIUM,
@@ -42,6 +48,10 @@ typedef struct
     AlarmLevel_e alarm_level;
     octave_e octave;
     float loudness;
+
+    buzzer_mode_e buzzer_mode;
+    octave_e octaves[100];
+    float delay_time;
 }Buzzer_config_s;
 
 typedef struct
@@ -50,6 +60,11 @@ typedef struct
     octave_e octave;
     AlarmLevel_e alarm_level;
     AlarmState_e alarm_state;
+
+    buzzer_mode_e buzzer_mode;
+    octave_e octaves[100];
+    float delay_time;
+
 }BuzzzerInstance;
 
 

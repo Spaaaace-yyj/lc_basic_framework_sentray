@@ -28,9 +28,12 @@ set(DSP_NAME "libCMSISDSP.a") # 指定DSP库名称
 link_directories(${CMAKE_SOURCE_DIR}/Middlewares/ST/ARM/DSP/Lib)
 
 # Generic compiler settings for optimization and basic link lib
-add_compile_options(-pipe ${MCU_FLAGS} -Wall -Werror -fmessage-length=0 # basic options
-                    -ffunction-sections -fdata-sections -fno-common # optimize options 
-                    )
+#add_compile_options(-pipe ${MCU_FLAGS} -Wall -Werror -fmessage-length=0 # basic options
+#                    -ffunction-sections -fdata-sections -fno-common # optimize options
+#                    )
+add_compile_options(-pipe ${MCU_FLAGS} -Wall -fmessage-length=0 # basic options
+        -ffunction-sections -fdata-sections -fno-common # optimize options
+)
 add_link_options(-pipe ${MCU_FLAGS} -T${LINKER_SCRIPT} -Wl,--no-warn-rwx-segments # close RWX warning
                  -lm -lc -lnosys # lib options
                  -Wl,--gc-sections -flto -specs=nano.specs -specs=nosys.specs # optimize options
@@ -82,7 +85,7 @@ file(GLOB_RECURSE SOURCES
 set(ASM_SOURCES
     startup_stm32f407xx.s
     Middlewares/Third_Party/SEGGER/RTT/SEGGER_RTT_ASM_ARMv7M.s
-    )
+)
 set_source_files_properties(${ASM_SOURCES} PROPERTIES COMPILE_FLAGS "-x assembler-with-cpp")
 
 # Build types

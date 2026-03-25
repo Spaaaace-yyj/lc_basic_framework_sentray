@@ -18,11 +18,10 @@ static Vision_Recv_s recv_data;
 static Vision_Send_s send_data;
 static DaemonInstance *vision_daemon_instance;
 
-void VisionSetFlag(Enemy_Color_e enemy_color, Work_Mode_e work_mode, Bullet_Speed_e bullet_speed)
+void VisionSetFlag(float game_progress, float robot_hp)
 {
-    send_data.enemy_color = enemy_color;
-    send_data.work_mode = work_mode;
-    send_data.bullet_speed = bullet_speed;
+    send_data.game_state = game_progress;
+    send_data.robot_hp = robot_hp;
 }
 
 void VisionSetAltitude(float yaw, float pitch, float roll)
@@ -39,6 +38,7 @@ void VisionSetAltitude(float yaw, float pitch, float roll)
  *
  * @param id vision_usart_instance的地址,此处没用.
  */
+
 static void VisionOfflineCallback(void *id)
 {
 #ifdef VISION_USE_UART
@@ -148,7 +148,7 @@ void VisionSend()
     // TODO: code to set flag_register
     flag_register = 30 << 8 | 0b00000001;
     // 将数据转化为seasky协议的数据包
-    get_protocol_send_data(0x02, flag_register, &send_data.yaw, 3, send_buff, &tx_len);
+    get_protocol_send_data(0x02, flag_register, &send_data.yaw, 5, send_buff, &tx_len);
     USBTransmit(send_buff, tx_len);
 }
 

@@ -13,9 +13,10 @@
 #pragma pack(1)
 typedef struct
 {
-    uint16_t vol; // 电压
-    uint16_t current; // 电流
-    uint16_t power; // 功率
+    float bat_vol; // 电源电压
+    float cap_vol; // 超电电压
+    float current; // 输入电流
+    float power; // 目标功率
 } SuperCap_Msg_s;
 #pragma pack()
 
